@@ -91,7 +91,7 @@ header strong{font:2.93vw 'Racing Sans One',Arial;letter-spacing:-.035em}
 header img{filter:drop-shadow(0 4px 9px #0009)}
 #phase{color:#88dcff}
 nav{right:14vw;top:3.5vh}
-main:not(:has(.hero)){background:radial-gradient(ellipse at 50% 60%,#011127d9 8%,#05102799 55%,#041529e8),linear-gradient(0deg,#081a31 0%,transparent 58%),url(game-night-3.jpg) center/cover}
+main:not(:has(.hero)){background:radial-gradient(ellipse at 50% 60%,#011127d9 8%,#05102799 55%,#041529e8),linear-gradient(0deg,#081a31 0%,transparent 58%),url(avs-hall.jpg) center/cover}
 .match{background:linear-gradient(108deg,#850b39e0 0 24%,#b9eaff 24% 24.4%,#031126c9 24.4% 75%,#7295b8 75% 75.4%,#102c55e0 75.4%);padding:3vh 0;box-shadow:0 2vh 6vh #0008}
 .live{padding:1vh 0}
 .mid{border:none}
@@ -410,7 +410,7 @@ function draw(key,p,opp){
  const route=anim('ecg',path('M-70 660Q222 600 242 402T610 122Q880 82 1212 443','none',W,10))
  const pitch=box(0,0,1600,800,url('turf'))+many(14,i=>path('M'+(i*133-90)+' 0L'+(i*195-497)+' 800','none','#f6fff45e',4))+hashes
  const fireworks=(x,y,c)=>cut(x,y,1,anim('wave',many(36,i=>rotate(i*10,0,0,box(-3,80+i%4*29,5,54,c)+circle(0,221+i%3*15,5,W))),-x*.001))
- const crowd='<image class="crowd" href="game-night-6.jpg" width="1600" height="800" preserveAspectRatio="xMidYMid slice"/>'
+ const crowd='<image class="crowd" href="avs-bar.jpg" width="1600" height="800" preserveAspectRatio="xMidYMid slice"/>'
  const stadiumLabel=(str,c=W)=>line(str,800,722,1210,c,51)
  let bg=N,a=''
  const ice=box(0,0,1600,800,'#d9f5ff')+box(786,0,28,800,'#b72042')+many(2,i=>box(279+1020*i,0,20,800,'#1d6f9b')+circle(288+i*1024,400,170,'none','#b72042',8))+circle(800,400,240,'none','#146995',10)+circle(800,400,32,'#146995')+many(37,i=>rotate(i*7,800,400,path('M-50 145Q299 930 1894 351','none','#ffffff66',2)))
