@@ -144,6 +144,17 @@ header{background:linear-gradient(114deg,#5c0828,#8c1745 40%,#b2e9ff 40% 40.45%,
 #show footer{background:linear-gradient(115deg,white 10.7%,#75d3f2 10.8% 11.6%,#741333 11.6% 57%,#082341 57%)}
 .stat{background:linear-gradient(115deg,#711632,#031632 48%,#123f65);border-inline:4px solid #79d8fb}
 #show footer b{font-size:2.7vw}
+
+main:has(#countdown){
+ background:linear-gradient(180deg,#03132618 16%,#02112465 35%,#031329ed 72%,#051225 100%),var(--watch) center 35%/cover;
+ align-content:end;padding-bottom:4vh;text-shadow:0 2px 8px #021024
+}
+#countdown{text-shadow:none;font-size:min(7vw,11vh)}
+main:has(#countdown) .match{padding:1.5vh 0;grid-template-columns:28vw 44vw 28vw}
+main:has(#countdown) .club img{height:15vh}
+main:has(#countdown) .club h3{font-size:min(3vw,5vh)}
+main:has(#countdown) .mid{background:linear-gradient(90deg,transparent,#00132ba8,transparent)}
+.hero h1{font-size:min(9vw,16vh);text-shadow:0 4px 20px #011129}
 </style>
 <body><header><div class="row"><img src="paradise-logo.png" alt="Paradise Tavern"><strong>AVALANCHE <em>GAME WATCH</em></strong></div><span id="phase"></span><span id="local"></span></header>
 <main id="screen"><h2>Colorado Avalanche</h2><small>Finding the next matchup…</small></main><video hidden muted playsinline preload="metadata" id="film" src="paradise-logo.mp4"></video>
@@ -578,8 +589,9 @@ function render(){
   rotation=setTimeout(nextSlide,slide===2?16000:12000)
   if(slide===2){film.hidden=false;film.currentTime=0;film.play().catch(()=>{if(!film.hidden)nextSlide()});return}
   if(slide===3){screenEl.innerHTML=draw('special',null,opponent);return}
-  if(slide===1){screenEl.innerHTML='<div class="hero" style="background-image:linear-gradient(90deg,#02152c 5%,#03142cb0 51%,transparent),url(game-night-'+[3,6,1][photo++%3]+'.jpg)"><div><h1>Game</h1><h1>Watch</h1><h1>Experience</h1></div></div>';return}
-  screenEl.innerHTML=match('<small>PUCK DROP COUNTDOWN</small><div class="clock" id="countdown"></div><small>'+esc(nice(c.date))+'</small>')+'<div style="margin-top:6vh"><h3>Go Avs Go　·　Paradise Tavern</h3></div>';tick();return
+  if(slide===1){screenEl.innerHTML='<div class="hero" style="background-image:linear-gradient(90deg,#02152cd9 0%,#03142c66 38%,transparent 68%),url(avs-'+(photo%2?'bar':'hall')+'.jpg)"><div><h1>Game</h1><h1>Watch</h1><h1>Experience</h1></div></div>';return}
+  screenEl.style.setProperty('--watch', photo++%2?'url(avs-bar.jpg)':'url(avs-hall.jpg)')
+  screenEl.innerHTML=match('<small>PUCK DROP COUNTDOWN</small><div class="clock" id="countdown"></div><small>'+esc(nice(c.date))+'</small>')+'<div style="margin-top:2vh"><h3>Go Avs Go　·　Paradise Tavern</h3></div>';tick();return
  }
  const time=s.displayClock||'–',period=s.period>3?(s.period===5&&g.header.season?.type===2?'SO':s.period===4?'OT':(s.period-3)+'OT'):'P'+s.period
  const state=last?.strength?.text||''
